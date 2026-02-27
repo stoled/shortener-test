@@ -24,7 +24,7 @@ router.get("/", async (req, res) => {
     process.env.BASE_URL ?? `${req.protocol}://${req.get("host")}`;
   const links = getRecentLinks(20);
 
-  res.json(links.map((l) => serializeLink(l, baseUrl)));
+  res.json(links.map((link) => serializeLink(link, baseUrl)));
 });
 
 export default router;
