@@ -1,12 +1,11 @@
 import { Router } from "express";
 import { z } from "zod";
 import { createLink, getRecentLinks } from "../services/linkService.js";
-import { createError } from "../middleware/errorHandler.js";
 
 const router = Router();
 
 const createLinkSchema = z.object({
-  url: z.string({ error: "URL is required" }).trim().url("Must be a valid URL"),
+  url: z.url({ error: "Must be a valid URL" }),
 });
 
 router.post("/", async (req, res) => {
