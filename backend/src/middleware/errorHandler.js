@@ -12,9 +12,3 @@ export function errorHandler(err, req, res, next) {
 
   res.status(status).json({ error: message });
 }
-
-export function createError(status, message) {
-  const err = new Error(message);
-  err.status = status;
-  return err;
-}

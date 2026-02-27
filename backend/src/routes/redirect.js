@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { findLinkByCode } from "../services/linkService.js";
-import { createError } from "../middleware/errorHandler.js";
+import { createError } from "../lib/createError.js";
 
 const router = Router();
 

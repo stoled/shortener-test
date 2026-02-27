@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import { createLink, getRecentLinks } from "../services/linkService.js";
+import { serializeLink } from "../dto/linkDto.js";
 
 const router = Router();
 
@@ -25,21 +26,5 @@ router.get("/", async (req, res) => {
 
   res.json(links.map((l) => serializeLink(l, baseUrl)));
 });
-
-function serializeLink(link, baseUrl) {
-  return {
-    id: link.id,
-    shortCode: link.shortCode,
-    shortUrl: `${baseUrl}/${link.shortCode}`,
-    originalUrl: link.originalUrl,
-    meta: {
-      title: link.ogTitle,
-      description: link.ogDescription,
-      image: link.ogImage,
-    },
-    clicks: link.clicks,
-    createdAt: link.createdAt,
-  };
-}
 
 export default router;
