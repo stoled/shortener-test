@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Environment variables — никогда не коммитим секреты
+.env
+.env.local
+.env.*.local
+
+# Prisma
+prisma/migrations/
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
