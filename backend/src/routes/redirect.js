@@ -4,8 +4,8 @@ import { createError } from "../lib/createError.js";
 
 const router = Router();
 
-router.get("/:code", (req, res) => {
-  const link = findLinkByCode(req.params.code);
+router.get("/:code", async (req, res) => {
+  const link = await findLinkByCode(req.params.code);
 
   if (!link) throw createError(404, "Link not found");
 

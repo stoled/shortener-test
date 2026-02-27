@@ -3,27 +3,27 @@ import { linkRepository } from "../repositories/linkRepository.js";
 import { fetchMetadata } from "./metaService.js";
 
 export async function createLink(originalUrl) {
-  const existing = linkRepository.findByUrl(originalUrl);
+  const existing = await linkRepository.findByUrl(originalUrl);
   if (existing) return existing;
 
-  const [metadata] = await Promise.all([fetchMetadata(originalUrl)]);
+  const metadata = await fetchMetadata(originalUrl);
 
-  const link = {
-    id: nanoid(),
+  return linkRepository.save({
     shortCode: nanoid(7),
     originalUrl,
     ogTitle: metadata.ogTitle ?? null,
     ogDescription: metadata.ogDescription ?? null,
     ogImage: metadata.ogImage ?? null,
-    clicks: 0,
-    createdAt: new Date(),
-  };
-
-  return linkRepository.save(link);
+  });
 }
 
-export function findLinkByCode(shortCode) {
-  return linkRepository.incrementClicks(shortCode) ?? null;
+export async function findLinkByCode(shortCode) {
+  const link = await linkRepository.findByCode(shortCode);
+  if (!link) return null;
+
+  linkRepository.incrementClicks(shortCode).catch(() => {});
+
+  return link;
 }
 
 export function getRecentLinks(limit = 20) {

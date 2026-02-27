@@ -1,28 +1,29 @@
-const db = new Map()
+import prisma from "../lib/prisma.js";
 
 export const linkRepository = {
   findByUrl(originalUrl) {
-    return [...db.values()].find((l) => l.originalUrl === originalUrl);
+    return prisma.link.findUnique({ where: { originalUrl } });
   },
 
   findByCode(shortCode) {
-    return db.get(shortCode);
+    return prisma.link.findUnique({ where: { shortCode } });
   },
 
-  save(link) {
-    db.set(link.shortCode, link);
-    return link;
+  save(data) {
+    return prisma.link.create({ data });
   },
 
   incrementClicks(shortCode) {
-    const link = db.get(shortCode);
-    if (link) link.clicks += 1;
-    return link;
+    return prisma.link.update({
+      where: { shortCode },
+      data: { clicks: { increment: 1 } },
+    });
   },
 
   findRecent(limit) {
-    return [...db.values()]
-      .sort((a, b) => b.createdAt - a.createdAt)
-      .slice(0, limit);
+    return prisma.link.findMany({
+      orderBy: { createdAt: "desc" },
+      take: limit,
+    });
   },
 };
