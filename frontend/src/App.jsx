@@ -1,35 +1,47 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import { createLink } from "./api/links.js";
+import UrlForm from "./components/UrlForm/index.js";
+import LinkCard from "./components/LinkCard/index.js";
+import styles from "./App.module.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (url) => {
+    setLoading(true);
+    setError("");
+    setResult(null);
+
+    try {
+      const link = await createLink(url);
+      setResult(link);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <h1 className={styles.logo}>✂ snip</h1>
+        <p className={styles.tagline}>Shorten URLs. Preview metadata.</p>
+      </header>
 
-export default App
+      <main className={styles.main}>
+        <UrlForm onSubmit={handleSubmit} loading={loading} />
+
+        {error && <div className={styles.error}>{error}</div>}
+
+        {result && (
+          <div className={styles.result}>
+            <LinkCard link={result} />
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
