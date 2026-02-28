@@ -21,7 +21,9 @@ export async function findLinkByCode(shortCode) {
   const link = await linkRepository.findByCode(shortCode);
   if (!link) return null;
 
-  linkRepository.incrementClicks(shortCode).catch(() => {});
+  linkRepository.incrementClicks(shortCode).catch((err) => {
+    console.error(`Failed to increment clicks for ${shortCode}:`, err);
+  });
 
   return link;
 }

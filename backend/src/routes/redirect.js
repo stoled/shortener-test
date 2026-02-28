@@ -9,7 +9,7 @@ router.get("/:code", async (req, res) => {
 
   if (!link) throw createError(404, "Link not found");
 
-  res.redirect(301, link.originalUrl);
+  res.redirect(302, link.originalUrl);
 });
 
 export default router;

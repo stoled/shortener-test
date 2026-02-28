@@ -9,20 +9,19 @@ const createLinkSchema = z.object({
   url: z.url({ error: "Must be a valid URL" }),
 });
 
+const getBaseUrl = (req) =>
+  process.env.BASE_URL ?? `${req.protocol}://${req.get("host")}`;
+
 router.post("/", async (req, res) => {
   const { url } = createLinkSchema.parse(req.body);
 
   const link = await createLink(url);
-  const baseUrl =
-    process.env.BASE_URL ?? `${req.protocol}://${req.get("host")}`;
-
-  res.status(201).json(serializeLink(link, baseUrl));
+  res.status(201).json(serializeLink(link, getBaseUrl(req)));
 });
 
 router.get("/", async (req, res) => {
-  const baseUrl =
-    process.env.BASE_URL ?? `${req.protocol}://${req.get("host")}`;
   const links = await getRecentLinks(20);
+  const baseUrl = getBaseUrl(req);
 
   res.json(links.map((l) => serializeLink(l, baseUrl)));
 });
