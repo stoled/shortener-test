@@ -27,7 +27,7 @@ export default function App() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <h1 className={styles.logo}>✂ snip</h1>
+        <h1 className={styles.logo}>Shortener</h1>
         <p className={styles.tagline}>Shorten URLs. Preview metadata.</p>
       </header>
 

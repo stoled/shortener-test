@@ -1,16 +1,69 @@
-# React + Vite
+# URL Shortener — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React-приложение для сокращения ссылок с предпросмотром Open Graph метаданных.
 
-Currently, two official plugins are available:
+## Стек
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 19** + **Vite 7**
+- **CSS Modules**
 
-## React Compiler
+## Структура
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+src/
+├── api/
+│   └── links.js              # запросы к бэкенду
+├── components/
+│   ├── LinkCard/
+│   │   ├── LinkCard.jsx      # карточка с метаданными
+│   │   ├── LinkCard.module.css
+│   │   └── index.js
+│   └── UrlForm/
+│       ├── UrlForm.jsx       # форма ввода URL с валидацией
+│       ├── UrlForm.module.css
+│       └── index.js
+├── App.jsx                   # корневой компонент
+├── App.module.css
+├── index.css                 # глобальные стили и CSS-переменные
+└── main.jsx                  # точка входа
+```
 
-## Expanding the ESLint configuration
+## Установка
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+```
+
+## Настройка окружения
+
+```bash
+cp .env.example .env
+```
+
+В dev-режиме `.env` не нужен — запросы к `/api/*` автоматически проксируются на `http://localhost:3001` через Vite.
+
+Для продакшена заполни `.env`:
+
+```env
+VITE_API_URL=https://api.yourdomain.com
+```
+
+## Запуск
+
+```bash
+# Разработка
+npm run dev       # http://localhost:5173
+
+# Сборка
+npm run build
+
+# Превью сборки
+npm run preview
+```
+
+## Функциональность
+
+- Ввод длинного URL с валидацией на клиенте
+- Отображение короткой ссылки после сокращения
+- Карточка с OG-метаданными — title, description, image
+- Копирование короткой ссылки в буфер обмена

@@ -35,7 +35,6 @@ src/
 ## Установка
 
 ```bash
-cd backend
 npm install
 ```
 
