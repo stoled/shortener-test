@@ -1,28 +1,10 @@
-import { useState } from "react";
-import { createLink } from "./api/links.js";
+import { useCreateLink } from "./hooks/useCreateLink.js";
 import UrlForm from "./components/UrlForm/index.js";
 import LinkCard from "./components/LinkCard/index.js";
 import styles from "./App.module.css";
 
 export default function App() {
-  const [result, setResult] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-
-  const handleSubmit = async (url) => {
-    setLoading(true);
-    setError("");
-    setResult(null);
-
-    try {
-      const link = await createLink(url);
-      setResult(link);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const { result, loading, error, submit } = useCreateLink();
 
   return (
     <div className={styles.page}>
@@ -32,7 +14,7 @@ export default function App() {
       </header>
 
       <main className={styles.main}>
-        <UrlForm onSubmit={handleSubmit} loading={loading} />
+        <UrlForm onSubmit={submit} loading={loading} />
 
         {error && <div className={styles.error}>{error}</div>}
 

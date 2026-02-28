@@ -1,14 +1,6 @@
 import { useState } from "react";
 import styles from "./UrlForm.module.css";
-
-function isValidUrl(str) {
-  try {
-    const url = new URL(str.trim());
-    return url.protocol === "http:" || url.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
+import { isValidUrl } from "../../utils/isValidUrl.js";
 
 export default function UrlForm({ onSubmit, loading }) {
   const [value, setValue] = useState("");

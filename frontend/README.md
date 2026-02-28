@@ -5,7 +5,7 @@ React-приложение для сокращения ссылок с пред�
 ## Стек
 
 - **React 19** + **Vite 7**
-- **CSS Modules**
+- **CSS Modules** — изолированные стили без лишних зависимостей
 
 ## Структура
 
@@ -19,10 +19,14 @@ src/
 │   │   ├── LinkCard.module.css
 │   │   └── index.js
 │   └── UrlForm/
-│       ├── UrlForm.jsx       # форма ввода URL с валидацией
+│       ├── UrlForm.jsx       # форма ввода URL
 │       ├── UrlForm.module.css
 │       └── index.js
-├── App.jsx                   # корневой компонент
+├── hooks/
+│   └── useCreateLink.js      # логика запроса и состояние
+├── utils/
+│   └── isValidUrl.js         # валидация URL
+├── App.jsx                   # корневой компонент (презентационный)
 ├── App.module.css
 ├── index.css                 # глобальные стили и CSS-переменные
 └── main.jsx                  # точка входа
@@ -31,6 +35,7 @@ src/
 ## Установка
 
 ```bash
+cd frontend
 npm install
 ```
 
